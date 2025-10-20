@@ -12,7 +12,7 @@ export default function Menu() {
         <div className={styles.menu}>
             {currentUser ? (
                 <>
-                    {currentUser.email}{' '}
+                    <Link href="/profile">{currentUser.email}</Link>
                     <button type="button" onClick={() => logout()}>
                         Logout
                     </button>
