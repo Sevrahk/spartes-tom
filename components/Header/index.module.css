@@ -1,0 +1,11 @@
+@reference "../../app/globals.css";
+
+.header {
+    @apply bg-gray-200 shadow-md absolute top-0 left-0 right-0 z-9999;
+    height: var(--header-height);
+
+    nav {
+        max-width: var(--max-width);
+        @apply h-full mx-auto flex items-center justify-between;
+    }
+}
