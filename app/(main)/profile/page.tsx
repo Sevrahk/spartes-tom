@@ -3,7 +3,7 @@ import DeleteAccount from '@/components/DeleteAccount';
 import FormProfile from './form';
 
 export const metadata: Metadata = {
-    title: "S'inscrire",
+    title: 'Mon profil',
 };
 
 export default function Register() {

@@ -1,13 +1,5 @@
-import type { Metadata } from 'next';
+import AuthNavigation from '@/components/AuthNavigation';
 import styles from './index.module.css';
-import AuthNavigation from './navigation';
-
-export const metadata: Metadata = {
-    title: {
-        default: 'Metro App',
-        template: '%s | Metro App',
-    },
-};
 
 export default function RootLayout({
     children,
