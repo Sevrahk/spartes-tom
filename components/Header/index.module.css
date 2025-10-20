@@ -3,6 +3,7 @@
 .header {
     @apply bg-gray-200 shadow-md absolute top-0 left-0 right-0 z-9999;
     height: var(--header-height);
+    padding: 0 1rem;
 
     nav {
         max-width: var(--max-width);

@@ -14,7 +14,7 @@ body {
 main {
     max-width: var(--max-width);
     margin: var(--header-height) auto 0 auto;
-    padding-top: 2rem;
+    padding: 2rem 1rem 0 1rem;
 }
 
 h1 {
