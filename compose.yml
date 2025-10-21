@@ -1,0 +1,12 @@
+services:
+  app:
+    image: node:24
+    container_name: app_container
+    volumes:
+      - ./:/var/www:cached
+    working_dir: /var/www
+    expose:
+      - "3000"
+    ports:
+      - "3000:3000"
+    tty: true
