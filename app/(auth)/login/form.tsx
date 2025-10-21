@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { toast } from 'sonner';
 import Button from '@/components/ui/Button';
@@ -8,6 +8,7 @@ import { login } from '@/libs/firebase';
 
 export default function FormLogin() {
     const router = useRouter();
+    const searchParams = useSearchParams();
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
 
@@ -15,7 +16,10 @@ export default function FormLogin() {
         e.preventDefault();
         try {
             await login(email, password);
-            router.push('/');
+
+            const redirect = searchParams.get('redirect');
+
+            router.push(redirect ? redirect : '/');
         } catch (err) {
             console.error(err);
             toast.error('Informations de connexion invalides');
