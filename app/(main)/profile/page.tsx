@@ -16,6 +16,7 @@ export default function Profile() {
                     <FormProfile />
                 </div>
                 <div>
+                    <h2>Gestion des données</h2>
                     <DeleteAccount />
                 </div>
             </div>

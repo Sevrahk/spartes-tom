@@ -1,9 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import {
     createUserWithEmailAndPassword,
+    deleteUser as firebaseDeleteUser,
+    updateProfile as firebaseUpdateProfile,
     getAuth,
     signInWithEmailAndPassword,
-    updateProfile,
 } from 'firebase/auth';
 
 // Add SDKs for Firebase products that you want to use
@@ -28,7 +29,8 @@ export const auth = getAuth(app);
 
 export const register = (email: string, username: string, password: string) => {
     return createUserWithEmailAndPassword(auth, email, password).then(
-        (response) => updateProfile(response.user, { displayName: username }),
+        (response) =>
+            firebaseUpdateProfile(response.user, { displayName: username }),
     );
 };
 
@@ -36,3 +38,19 @@ export const login = (email: string, password: string) =>
     signInWithEmailAndPassword(auth, email, password);
 
 export const logout = () => auth.signOut();
+
+export const updateProfile = (username: string) => {
+    if (!auth.currentUser) {
+        return;
+    }
+
+    return firebaseUpdateProfile(auth.currentUser, { displayName: username });
+};
+
+export const deleteUser = () => {
+    if (!auth.currentUser) {
+        return;
+    }
+
+    return firebaseDeleteUser(auth.currentUser);
+};

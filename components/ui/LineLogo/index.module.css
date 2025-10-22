@@ -1,0 +1,59 @@
+.lineLogo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    text-align: center;
+    line-height: 30px;
+    display: block;
+    font-weight: bold;
+    font-size: 1rem;
+    font-style: normal;
+
+    &.line1 {
+        background: #f2c931;
+    }
+    &.line2 {
+        background: #216eb4;
+    }
+    &.line3 {
+        background: #9a9940;
+    }
+    &.line4 {
+        background: #bb4d98;
+    }
+    &.line5 {
+        background: #de8b53;
+    }
+    &.line6 {
+        background: #98d97f;
+    }
+    &.line7 {
+        background: #df9ab1;
+    }
+    &.line7bis {
+        background: #79bb92;
+    }
+    &.line8 {
+        background: #c5a3ca;
+    }
+    &.line9 {
+        background: #cec92b;
+    }
+    &.line10 {
+        background: #dfb039;
+    }
+    &.line11 {
+        background: #8e6538;
+    }
+    &.line12 {
+        background: #328e5b;
+    }
+    &.line13 {
+        background: #89c7d6;
+    }
+    &.line14 {
+        background: #67328e;
+    }
+}
