@@ -1,0 +1,10 @@
+@reference "../../app/globals.css";
+
+.menu {
+    @apply h-full flex items-center;
+
+    a,
+    button {
+        @apply h-full px-2 py-2 inline-flex items-center hover:underline cursor-pointer;
+    }
+}
