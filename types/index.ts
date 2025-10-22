@@ -7,3 +7,9 @@ export type Station = {
 export type TimeStatus = {
     hour: string;
 };
+
+export type Bookmark = {
+    id: string;
+    user_id: string;
+    station_id: string;
+};

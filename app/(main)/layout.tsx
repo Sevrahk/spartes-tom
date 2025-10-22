@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import { AuthProvider } from '../context/auth';
+import { BookmarkProvider } from '../context/bookmark';
 
 export default function RootLayout({
     children,
@@ -9,7 +10,9 @@ export default function RootLayout({
     return (
         <AuthProvider>
             <Header />
-            <main>{children}</main>
+            <BookmarkProvider>
+                <main>{children}</main>
+            </BookmarkProvider>
         </AuthProvider>
     );
 }

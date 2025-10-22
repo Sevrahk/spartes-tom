@@ -7,6 +7,7 @@ import { auth } from '@/libs/firebase';
 type User = {
     email: string | null;
     username: string | null;
+    uid: string | null;
 };
 
 interface AuthContextType {
@@ -38,6 +39,7 @@ export const AuthProvider = ({
             setCurrentUser({
                 email: user.email,
                 username: user.displayName,
+                uid: user.uid,
             });
         });
     }, []);

@@ -2,6 +2,7 @@ import { ChevronLeftStroke, Train3Duotone } from '@lineiconshq/free-icons';
 import { Lineicons } from '@lineiconshq/react-lineicons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ToggleBookMark from '@/components/ToggleBookMark';
 import LineLogo from '@/components/ui/LineLogo';
 import { getStationWithTimes } from '@/libs/station';
 
@@ -45,6 +46,7 @@ export default async function StationDetails({
                 ))}
                 Station : {station.name}
             </h1>
+            <ToggleBookMark stationId={`${station.id}`} />
             <ul className="space-y-2">
                 {nextTimes.map((nextTime, key) => (
                     <li

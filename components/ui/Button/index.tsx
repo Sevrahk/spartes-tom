@@ -8,7 +8,8 @@ interface Props {
     variant?: ButtonVariant;
     loading?: boolean;
     disabled?: boolean;
-    onClick?: () => void;
+    size?: 'xs' | 'sm' | 'md';
+    onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 export default function Button({
@@ -17,12 +18,18 @@ export default function Button({
     variant = 'default',
     loading,
     disabled,
+    size = 'md',
     onClick,
 }: Props) {
     const isDisabled = disabled || loading;
 
     const baseClasses =
         'px-4 py-2 rounded font-medium transition duration-200 cursor-pointer';
+    const sizeClasses = {
+        xs: 'text-xs',
+        sm: 'text-sm',
+        md: 'text-base',
+    };
     const variants: Record<ButtonVariant, string> = {
         default:
             'border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 cursor-pointer hover:bg-gray-200',
@@ -38,6 +45,7 @@ export default function Button({
             type={type}
             className={clsx(
                 baseClasses,
+                sizeClasses[size],
                 variants[variant],
                 isDisabled && disabledClasses,
             )}

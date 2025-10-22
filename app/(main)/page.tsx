@@ -3,11 +3,15 @@
 import Link from 'next/link';
 import { type ChangeEvent, useEffect, useState } from 'react';
 import ReactPaginate from 'react-paginate';
+import ToggleBookMark from '@/components/ToggleBookMark';
 import LineLogo from '@/components/ui/LineLogo';
 import type { Station } from '@/types';
+import { useBookmarks } from '../context/bookmark';
 
 export default function Home() {
     const [selectedLine, setSelectedLine] = useState<number>(0);
+    const [showBookmarks, setShowBookmarks] = useState<boolean>(false);
+    const { bookmarks } = useBookmarks();
     const [stations, setStations] = useState<Station[]>([]);
     const [currentPage, setCurrentPage] = useState(0);
     const stationsPerPage = 10;
@@ -31,29 +35,52 @@ export default function Home() {
         setCurrentPage(selected);
     };
 
+    const onChangeShowBookmarks = (
+        event: React.ChangeEvent<HTMLInputElement>,
+    ) => {
+        setShowBookmarks(event.target.checked);
+    };
+
+    const visibleStations = showBookmarks
+        ? stations.filter((station) =>
+              bookmarks.some(
+                  (bookmark) => bookmark.station_id === station.id.toString(),
+              ),
+          )
+        : stations;
+
     const offset = currentPage * stationsPerPage;
-    const currentStations = stations.slice(offset, offset + stationsPerPage);
-    const pageCount = Math.ceil(stations.length / stationsPerPage);
+    const currentStations = visibleStations.slice(
+        offset,
+        offset + stationsPerPage,
+    );
+    const pageCount = Math.ceil(visibleStations.length / stationsPerPage);
 
     return (
         <div className="flex flex-col gap-4">
             <h1>Lignes de métro</h1>
-            <label>
-                Filtrer :{''}
-                <select
-                    name="lines"
-                    onChange={selectLine}
-                    value={selectedLine}
-                    className="mx-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
-                >
-                    <option value={0}>Tout</option>
-                    {lines.map((line) => (
-                        <option key={line} value={line}>
-                            Ligne {line}
-                        </option>
-                    ))}
-                </select>
-            </label>
+            <div className="flex gap-4">
+                <label>
+                    Filtrer :{''}
+                    <select
+                        name="lines"
+                        onChange={selectLine}
+                        value={selectedLine}
+                        className="mx-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                    >
+                        <option value={0}>Tout</option>
+                        {lines.map((line) => (
+                            <option key={line} value={line}>
+                                Ligne {line}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+                <label className="flex gap-1">
+                    Voir mes favoris :{''}
+                    <input type="checkbox" onChange={onChangeShowBookmarks} />
+                </label>
+            </div>
             <ul className="space-y-2">
                 {currentStations.map((station) => (
                     <li key={station.id}>
@@ -66,6 +93,11 @@ export default function Home() {
                                     <LineLogo key={key} lineNumber={line} />
                                 ))}
                                 <strong>{station.name}</strong>
+                                <div className="ml-auto">
+                                    <ToggleBookMark
+                                        stationId={`${station.id}`}
+                                    />
+                                </div>
                             </div>
                         </Link>
                     </li>

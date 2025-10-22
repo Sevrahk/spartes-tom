@@ -6,6 +6,17 @@ import {
     getAuth,
     signInWithEmailAndPassword,
 } from 'firebase/auth';
+import {
+    addDoc,
+    collection,
+    deleteDoc,
+    doc,
+    getDoc,
+    getDocs,
+    getFirestore,
+    query,
+    where,
+} from 'firebase/firestore';
 
 // Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -25,6 +36,21 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
+// Firestore
+const db = getFirestore(app);
+export {
+    db,
+    collection,
+    getDocs,
+    addDoc,
+    query,
+    where,
+    doc,
+    deleteDoc,
+    getDoc,
+};
+
+// Auth
 export const auth = getAuth(app);
 
 export const register = (email: string, username: string, password: string) => {
