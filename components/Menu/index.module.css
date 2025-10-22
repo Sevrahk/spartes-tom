@@ -5,6 +5,6 @@
 
     a,
     button {
-        @apply h-full px-2 py-2 inline-flex items-center text-gray-700 hover:text-blue-600 transition duration-200 cursor-pointer;
+        @apply h-full px-2 py-2 inline-flex items-center hover:underline cursor-pointer;
     }
 }
